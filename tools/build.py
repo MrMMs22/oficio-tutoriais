@@ -87,9 +87,9 @@ def head(title, desc, path, prefix, ogtype="website", extra=""):
 
 def foot(prefix):
     return f'''<footer class="foot-site"><div class="wrap">
-  <span>Ofício · {len(data)} tutoriais práticos · grátis, sem conta e sem anúncio.</span>
+  <span>© 2026 Ofício · {len(data)} tutoriais práticos · grátis, sem conta e sem anúncio.</span>
   <a class="bmc" data-bmc hidden target="_blank" rel="noopener">☕ Apoie com um café</a>
-  <span>Por <a href="https://marcel-machado.netlify.app" rel="author">Marcel Machado</a> · <a href="https://github.com/MrMMs22/oficio-tutoriais">código no GitHub</a></span>
+  <span>Site feito por <a href="https://buymeacoffee.com/mrmms" target="_blank" rel="noopener noreferrer">Marcel Machado ☕</a> · <a href="https://marcel-machado.netlify.app" rel="author">portfólio</a> · <a href="https://github.com/MrMMs22/oficio-tutoriais">código no GitHub</a></span>
 </div></footer>
 <script src="{prefix}assets/config.js?v={VER}" defer></script>
 <script src="{prefix}assets/app.js?v={VER}" defer></script>
