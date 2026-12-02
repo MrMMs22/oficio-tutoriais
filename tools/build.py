@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://mrmms22.github.io/oficio-tutoriais/"
 SITE = "Ofício"
-VER = "6"
+VER = "7"
 # Imagens dos passos: "datajs" = cada tutorial ganha img/<id>/passos.js com as imagens em data URI
 # (só texto, publicável pelo conector do GitHub); "files" = <img src="img/<id>/<n>.webp"> direto.
 IMG_MODE = os.environ.get("OFICIO_IMG_MODE", "datajs")  # muda para invalidar cache de CSS/JS
@@ -88,9 +88,16 @@ def head(title, desc, path, prefix, ogtype="website", extra=""):
 def foot(prefix):
     return f'''<footer class="foot-site"><div class="wrap">
   <span>© 2026 Ofício · {len(data)} tutoriais práticos · grátis, sem conta e sem anúncio.</span>
-  <a class="bmc" data-bmc hidden target="_blank" rel="noopener">☕ Apoie com um café</a>
-  <span>Site feito por <a href="https://buymeacoffee.com/mrmms" target="_blank" rel="noopener noreferrer">Marcel Machado ☕</a> · <a href="https://marcel-machado.netlify.app" rel="author">portfólio</a> · <a href="https://github.com/MrMMs22/oficio-tutoriais">código no GitHub</a></span>
-</div></footer>
+  <span><a href="https://github.com/MrMMs22/oficio-tutoriais">código no GitHub</a></span>
+</div>
+  <div class="foot-end">
+    <p class="bmc-line">
+      <span class="bmc-by">© Site feito por</span>
+      <a class="bmc-name" href="https://marcel-machado.netlify.app" target="_blank" rel="author noopener noreferrer">Marcel Machado</a>
+      <a class="bmc" href="https://buymeacoffee.com/mrmms" target="_blank" rel="noopener noreferrer" aria-label="Me pague um café" title="Me pague um café"><span class="bmc-cup" aria-hidden="true">☕</span></a>
+    </p>
+  </div>
+</footer>
 <script src="{prefix}assets/config.js?v={VER}" defer></script>
 <script src="{prefix}assets/app.js?v={VER}" defer></script>
 </body>
@@ -245,7 +252,6 @@ for t in data:
     p += '  <div class="finish" role="status"><b>Pronto! 🎉</b><p>Todos os passos marcados. <button type="button" class="linkbtn" data-reset-steps>Recomeçar</button></p></div>\n'
     if t["dica"]:
         p += f'''  <div class="callout tip" id="dica" role="note">{svg(I["tip"])}<div><b>Dica</b><p>{e(t["dica"])}</p></div></div>\n'''
-    p += '  <aside class="support" data-bmc-box hidden><div><b>Este tutorial ajudou?</b><p>O Ofício é grátis e sem cadastro. Se quiser, pague um café pro autor.</p></div><a class="btn primary" data-bmc target="_blank" rel="noopener">☕ Buy me a coffee</a></aside>\n'
     p += '  <div class="ad-slot" data-ad="tutorialBottom" hidden></div>\n'
     p += f'''  <nav class="pager" aria-label="Mais de {CATS[c]["label"]}">
     <a class="prev" href="{pre}t/{prv["id"]}/" rel="prev"><small>← Anterior em {CATS[c]["label"]}</small><b>{e(prv["titulo"])}</b></a>
